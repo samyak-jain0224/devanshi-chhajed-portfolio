@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Devanshi Chhajed | Computer Science Student</title>
+<meta name="description" content="Portfolio of Devanshi Chhajed, computer science student interested in technology and management.">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,700&family=Cormorant+Garamond:ital,wght@0,300;1,300&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--w:#f7f5f0;--k:#1c1e1f;--t:#4f8582;--g:#d9dad7}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--w);color:var(--k);font:17px/1.65 'Instrument Sans',sans-serif}
+a{color:inherit;text-underline-offset:4px}
+h1,h2,h3{font-family:'Bricolage Grotesque',sans-serif;line-height:.95;letter-spacing:-.03em}
+h2{font-size:clamp(2.6rem,7vw,6rem);margin-bottom:3rem}
+h3{font-size:clamp(1.4rem,3vw,2.3rem);margin-bottom:.6rem}
+nav{position:fixed;inset:0 0 auto;z-index:9;display:flex;justify-content:space-between;align-items:center;padding:1rem 5vw;background:#1c1e1fdd;color:var(--w);backdrop-filter:blur(8px)}
+nav b{font:700 1.5rem 'Bricolage Grotesque'}
+nav ul{display:flex;gap:1.4rem;list-style:none;font-size:.9rem}
+nav a{text-decoration:none}nav a:hover{color:#8fc4c0}
+nav button{display:none}
+.hero{position:relative;height:100svh;min-height:640px;background:radial-gradient(circle at 70% 45%,#2b3b3b,var(--k) 60%);color:var(--w);display:flex;align-items:flex-end;padding:0 5vw 8vh;overflow:hidden}
+canvas{position:absolute;inset:0;width:100%;height:100%}
+.hero>div{position:relative;max-width:40rem;text-shadow:0 2px 18px #000}
+h1{font-size:clamp(3.4rem,10vw,9rem);margin:.5rem 0 1rem}
+.btn{display:inline-block;border:1px solid currentColor;padding:.7rem 1.3rem;margin:1.2rem .6rem 0 0;text-decoration:none;background:none;color:inherit;font:600 .95rem 'Instrument Sans';cursor:pointer;transition:.25s}
+.btn:hover{background:var(--t);border-color:var(--t);color:#fff}
+section{padding:clamp(5rem,11vw,10rem) 5vw;scroll-margin-top:2rem}
+.split{display:grid;grid-template-columns:2fr 1fr;gap:6vw}
+.lead{font:400 clamp(1.5rem,3vw,2.6rem)/1.3 'Bricolage Grotesque'}
+.about li{list-style:none;border-bottom:1px solid var(--g);padding:.6rem 0}
+.row{display:grid;grid-template-columns:1fr 2fr;gap:2rem;border-top:1px solid var(--k);padding:2rem 0 3rem}
+.work{display:block;text-decoration:none;margin-bottom:6rem;width:82%}
+.work:nth-of-type(2){margin-left:18%}
+.dark{background:var(--k);color:var(--w)}
+.cols{display:grid;grid-template-columns:repeat(2,1fr);gap:4rem 6vw}
+.cols li{list-style:none;font:400 clamp(1.2rem,2.2vw,1.8rem)/1.7 'Bricolage Grotesque'}
+.cols h3{color:#8fc4c0;font-size:1.2rem}
+input,textarea{width:100%;background:none;border:0;border-bottom:1px solid #888;color:inherit;font:inherit;padding:.8rem 0}
+:focus-visible{outline:2px solid var(--t);outline-offset:3px}
+@media(max-width:800px){
+.split,.row,.cols{grid-template-columns:1fr}
+.work,.work:nth-of-type(2){width:100%;margin-left:0}
+nav button{display:block;background:none;border:0;color:inherit;font:inherit}
+nav ul{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;background:var(--k);padding:1.5rem 5vw}
+nav ul.open{display:flex}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{background:#141617;color:var(--w)}
+canvas.sky{position:fixed;inset:0;width:100%;height:100lvh;z-index:-1;pointer-events:none}
+.hero{background:none;display:block;padding:0;min-height:560px}
+.hero>.intro,.hero>.w{position:absolute;max-width:none;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:4rem 5vw 0}
+.intro p{max-width:38rem}
+.hero>.w{font:700 clamp(2.8rem,10vw,9rem) 'Bricolage Grotesque';visibility:hidden;pointer-events:none}
+section{background:linear-gradient(transparent,#141617b8 18%,#141617b8 82%,transparent)}
+section.dark{background:linear-gradient(transparent,#10201fcc 18%,#10201fcc 82%,transparent)}
+.row{border-color:#4f8582}.about li{border-color:#ffffff33}
+#experience .row:nth-of-type(even){margin-left:12%}
+#skills .cols>div:nth-child(even){margin-top:3rem}
+@media(max-width:800px){#experience .row:nth-of-type(even){margin-left:0}}
+.hero>.intro{filter:drop-shadow(0 0 28px #4f8582aa);text-shadow:none}
+.intro h1{font:300 clamp(3.2rem,13vw,12rem)/1 'Cormorant Garamond',serif;letter-spacing:.08em;margin:0}
+.intro .wd{display:block;overflow:hidden;padding:0 .1em}.intro .wd+.wd{font-style:italic;letter-spacing:.14em}
+.ch{display:inline-block;background:linear-gradient(#fff,#aeb9bd);-webkit-background-clip:text;background-clip:text;color:transparent;animation:rise 1.3s cubic-bezier(.2,.8,.2,1) both}
+@keyframes rise{from{transform:translateY(105%);opacity:0}}
+.stage.fly{position:relative;height:100svh;overflow:hidden}
+.fly>header{height:100svh}
+.fly>section{position:absolute;top:0;left:0;width:100%;min-height:100svh;padding:6rem 6vw 3rem;visibility:hidden;display:flex;flex-direction:column;justify-content:center;background:radial-gradient(ellipse closest-side,#0f1213e0 55%,transparent)}
+.fly h2{font-size:clamp(2.4rem,6vw,4.5rem);margin-bottom:2rem}
+@media(min-width:801px){.fly #projects{display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-content:center}.fly #projects h2{grid-column:1/-1}.fly .work{width:100%;margin:0}}
+@media(prefers-reduced-motion:reduce){.ch{animation:none}}
+.fly>section{overflow-wrap:anywhere;opacity:0}
+.fly .split>*,.fly .row>*,.fly .cols>*,.fly .certs>*{min-width:0}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/htm@3.1.1/dist/htm.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+const {useEffect,useRef,useState}=React, html=htm.bind(React.createElement);
+
+const S={p:0,q:0};
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const ease=(a,b,x)=>{x=Math.min(Math.max((x-a)/(b-a),0),1);return x*x*(3-2*x)};
+function Galaxy(){
+  const ref=useRef();
+  useEffect(()=>{
+    let r;try{r=new THREE.WebGLRenderer({canvas:ref.current,alpha:true,powerPreference:'high-performance'})}catch(e){return}
+    const el=ref.current,n=innerWidth<800?10000:32000,pos=[],info=[];
+    for(let i=0;i<n;i++){pos.push(Math.random(),Math.random(),Math.random());info.push(i%5,Math.random(),Math.random())}
+    const geo=new THREE.BufferGeometry();
+    geo.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));
+    geo.setAttribute('info',new THREE.Float32BufferAttribute(info,3));
+    const u={t:{value:0},m:{value:0},go:{value:0},dim:{value:1},px:{value:1}};
+    const mat=new THREE.ShaderMaterial({uniforms:u,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,
+    vertexShader:`uniform float t,m,go,px;attribute vec3 info;varying float a,c,glow;
+    void main(){float q=position.x,b=position.y-.5,d=position.z-.5;
+    float rad=.3+pow(q,1.7)*13.;
+    float an=info.x*1.2566+log(rad)*2.7-t*.6/sqrt(rad)+b*b*b*7.+d*.25;
+    float ring=step(.82,info.y);an+=ring*position.y*6.283;rad=mix(rad,floor(rad*.8)*1.25+1.,ring);
+    vec3 disc=vec3(cos(an)*rad,d*1.4*exp(-rad*.18)-2.8*exp(-rad*.8),sin(an)*rad);
+    float z=mod(q*90.+go*110.+t*2.5,90.)-80.;
+    float tr=2.4+position.y*position.y*6.;
+    float th=info.x*1.2566+z*.11+d*1.3+t*.12;
+    vec3 tun=vec3(cos(th)*tr,sin(th)*tr,z);
+    vec4 v=modelViewMatrix*vec4(mix(disc,tun,m),1.);gl_Position=projectionMatrix*v;
+    gl_PointSize=clamp(px*(16.+info.z*info.z*55.)/-v.z,1.,7.*px);
+    a=(.35+info.z*.6)*smoothstep(.2,2.,-v.z)*mix(1.,smoothstep(-80.,-45.,z),m);
+    c=info.y;glow=exp(-rad*.45)*(1.-m);}`,
+    fragmentShader:`uniform float dim;varying float a,c,glow;
+    void main(){float d=length(gl_PointCoord-.5);if(d>.5)discard;
+    vec3 col=c<.2?vec3(.35,.8,.76):c<.6?vec3(.72,.75,.78):vec3(1.,.97,.93);
+    gl_FragColor=vec4(col+glow*.4,a*dim*smoothstep(.5,.05,d));}`});
+    const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(50,1,.1,200),pts=new THREE.Points(geo,mat);
+    pts.frustumCulled=false;scene.add(pts);
+    const A=new THREE.Vector3(),look=new THREE.Vector3();
+    let mx=0,my=0,sx=0,sy=0,id,far=1;
+    const draw=ms=>{
+      const p=S.p,dive=ease(0,.45,p),inside=ease(.38,.7,p),past=S.q;
+      sx+=(mx-sx)*.04;sy+=(my-sy)*.04;
+      u.t.value=ms/1000;u.m.value=inside;u.go.value=ease(.4,1,p)+past*.35;u.dim.value=1-Math.min(past,1)*.55;
+      cam.position.set(0,7.5*far,17*far).lerp(A.set(0,.4,2.2),dive).lerp(A.set(0,0,8),inside);
+      cam.position.x+=sx*2;cam.position.y+=sy*1.5;
+      look.set(0,0,0).lerp(A.set(0,-2.2,-.5),dive).lerp(A.set(0,0,-30),inside);
+      cam.lookAt(look);cam.rotateZ(inside*past*.12);
+      cam.fov=50+inside*28;cam.updateProjectionMatrix();r.render(scene,cam)};
+    const size=()=>{const w=el.clientWidth,h=el.clientHeight,d=Math.min(devicePixelRatio,w<800?1.5:2);
+      r.setPixelRatio(d);r.setSize(w,h,false);u.px.value=d;cam.aspect=w/h;far=Math.min(Math.max(1,1.2*h/w),1.8);if(still)draw(9000)};
+    const move=e=>{mx=e.clientX/innerWidth-.5;my=.5-e.clientY/innerHeight};
+    const loop=ms=>{draw(ms);id=requestAnimationFrame(loop)};
+    addEventListener('resize',size);size();
+    if(!still){addEventListener('pointermove',move);id=requestAnimationFrame(loop)}
+    return()=>{cancelAnimationFrame(id);removeEventListener('resize',size);removeEventListener('pointermove',move);r.dispose()};
+  },[]);
+  return html`<canvas class="sky" ref=${ref} aria-hidden="true"/>`;
+}
+
+function journey(){
+  if(still||!window.gsap||!window.ScrollTrigger)return;
+  gsap.registerPlugin(ScrollTrigger);
+  const stage=document.querySelector('.stage');stage.classList.add('fly');
+  const levels=[...stage.querySelectorAll(':scope>section')],intro=stage.querySelector('.intro');
+  let segs=[],dive=0;
+  const measure=()=>{const h=innerHeight;dive=h*1.3;let at=h*.75;
+    segs=levels.map(l=>{const pan=Math.max(0,l.offsetHeight-stage.clientHeight),seg={at,pan,len:h*(l.matches(".cert")?1.1:1.2)+pan};at+=seg.len;return seg});
+    return at};
+  // every style is derived from the scroll position, so only one level can ever be visible
+  const show=(el,o,t)=>{el.style.opacity=o;el.style.visibility=o>.01?'visible':'hidden';el.style.transform=t};
+  const render=x=>{const h=innerHeight;
+    S.p=Math.min(x/dive,1);
+    show(intro,1-ease(.08,.55,S.p),`scale(${1+S.p*1.4})`);
+    S.q=0;
+    levels.forEach((l,i)=>{const {at,pan,len}=segs[i],u=x-at,last=i===levels.length-1,on=u>=0&&(last||u<len);
+      if(u>=0)S.q=i+Math.min(u/len,1);
+      if(!on)return show(l,0,'none');
+      const cert=l.matches('.cert'),a=ease(0,h*.25,u),b=last?0:ease(len-h*.25,len,u),y=-Math.min(Math.max(u-h*.55,0),pan);
+      l.style.transformOrigin=`50% ${h/2-y}px`;
+      const turn=cert?(1-a)*28-b*28:0;
+      show(l,a*(1-b),`translateY(${y}px) perspective(1400px) scale(${(cert?.35+.65*a:.85+.15*a)+(cert?.7:.15)*b}) rotateY(${turn}deg) rotateX(${turn/4}deg)`)});
+  };
+  const st=ScrollTrigger.create({trigger:stage,start:'top top',end:()=>'+='+measure(),pin:true,invalidateOnRefresh:true,
+    onUpdate:t=>render(t.scroll()-t.start),onRefresh:t=>render(Math.max(0,t.scroll()-t.start))});
+  window.jump=id=>{const i=levels.findIndex(l=>l.id===id);scrollTo(0,i<0?0:st.start+segs[i].at+innerHeight*.45)};
+  document.documentElement.style.scrollBehavior='auto';
+  const re=()=>ScrollTrigger.refresh();addEventListener('load',re);document.fonts.ready.then(re);
+  if(location.hash)window.jump(location.hash.slice(1));
+  return()=>{st.kill();removeEventListener('load',re);stage.classList.remove('fly')};
+}
+
+const jobs=[
+ ['Management & Administration Intern','Indore Municipal Corporation, AICTSL Department','March – April 2026, 45 days','Completed a 45-day internship, gaining exposure to administrative operations, organizational management, departmental coordination and professional workplace practices.'],
+ ['AI Project Internship','XYZON Innovations Pvt. Ltd.','May 2026','Gained practical exposure to AI project workflows, data preprocessing, feature selection, model development and documentation.'],
+ ['AI Workshop & Project Experience','40-day AI workshop','Project-based learning','Learned AI fundamentals and practical applications. Assisted in outlining workflows for an Email Automation System and a Student Performance Prediction System; designed an interactive educational game for children using logical workflows and design thinking; and supported digital content creation and event coordination.']];
+const skills={Technical:['Python (Basic–Intermediate)','C++ (Basic)','Java (Basic)','SQL (Basic)','AI Fundamentals','Data Analysis'],Management:['Team Management','Leadership & Coordination','Event Planning','Organizational Skills','Time Management','Team Collaboration'],Creative:['Content Ideation','Creative Thinking','Social Media Awareness','Brand Awareness','Trend Research'],Professional:['Communication','Presentation Skills','Problem-Solving','Critical Thinking']};
+const certs=[
+ ['XYZON Innovations Private Limited','AI Project Internship','4 February – 4 May 2026. Grade A. Certificate code U0270BB127.'],
+ ['Indore Municipal Corporation','Certificate of Appreciation','AICTSL Department, 45-day internship from 5 March 2026. Awarded by Indore Municipal Corporation in recognition of outstanding internship performance.'],
+ ['Deloitte, via Forage','Data Analytics Job Simulation','Completed 9 February 2026. Practical tasks included data analysis and forensic technology.'],
+ ['Tata, via Forage','GenAI Powered Data Analytics Job Simulation','Completed 9 February 2026. Practical work included exploratory data analysis, risk profiling, delinquency prediction using AI, business reporting, data storytelling and AI-driven collections strategy.']];
+const links=['Home','About','Experience','Projects','Skills','Education','Certifications','Contact'];
+const Resume=()=>html`<a class="btn" href="resume.pdf" download="Devanshi-Chhajed-Resume.pdf">Download Resume</a>`;
+
+function App(){
+  const [open,setOpen]=useState(false);
+  useEffect(journey,[]);
+  const send=e=>{e.preventDefault();const f=new FormData(e.target);
+    location.href=`mailto:devanshichhajed2@gmail.com?subject=${encodeURIComponent('Portfolio message from '+f.get('name'))}&body=${encodeURIComponent(f.get('msg')+'\n\nReply to: '+f.get('email'))}`};
+  return html`<${React.Fragment}>
+  <nav><a href="#home"><b>DC.</b></a>
+    <button aria-expanded=${open} onClick=${()=>setOpen(!open)}>${open?'Close':'Menu'}</button>
+    <ul class=${open?'open':''}>${links.map(l=>html`<li key=${l}><a href=${'#'+l.toLowerCase()} onClick=${e=>{setOpen(false);if(window.jump&&document.querySelector(".fly")){e.preventDefault();jump(l.toLowerCase())}}}>${l}</a></li>`)}</ul></nav>
+  <${Galaxy}/>
+  <main class="stage"><header class="hero" id="home"><div class="intro"><h1 aria-label="Devanshi Chhajed">${['DEVANSHI','CHHAJED'].map((w,i)=>html`<span class="wd" key=${w} aria-hidden="true">${[...w].map((c,k)=>html`<span class="ch" key=${k} style=${{animationDelay:(.3+i*.6+k*.07)+'s'}}>${c}</span>`)}</span>`)}</h1></div></header>
+  <section id="about"><h2>Where technology<br/>meets management</h2><div class="split">
+    <div><p>Computer Science Student | Tech & Management Enthusiast</p><p class="lead">A Computer Science student developing a foundation in programming, artificial intelligence and data analysis, with a strong interest in management, leadership, coordination and creative problem-solving.</p></div>
+    <ul class="about">${['Willingness to learn','Teamwork','Communication','Creative problem-solving','Adaptability','Technical and non-technical environments'].map(x=>html`<li key=${x}>${x}</li>`)}</ul></div></section>
+  <section id="experience"><h2>Experience</h2>${jobs.map(j=>html`<article class="row" key=${j[0]}><p>${j[2]}</p><div><h3>${j[0]}</h3><p><b>${j[1]}</b></p><p>${j[3]}</p></div></article>`)}</section>
+  <section id="projects"><h2>Projects</h2>${[['Drip Fit App','drip-fit-app'],['Naye Pankh','nayepankh']].map(([name,s],i)=>html`<a class="work" key=${s} href=${`https://${s}.lovable.app`} target="_blank" rel="noopener">
+    <h3>0${i+1}. ${name}</h3><span style=${{textDecoration:"underline"}}>Visit Live Website ↗</span></a>`)}</section>
+  <section id="skills" class="dark"><h2>Skills</h2><div class="cols">${Object.entries(skills).map(([k,v])=>html`<div key=${k}><h3>${k}</h3><ul>${v.map(x=>html`<li key=${x}>${x}</li>`)}</ul></div>`)}</div></section>
+  <section id="education"><h2>Education</h2>${[['Second year','Government Holkar Science College, Indore','B.Sc. Computer Science'],['2025, 89.4%','The Palladian House, Barwaha','Higher Secondary, Mathematics'],['2023, 88%','Narmada Valley International School, Barwaha','Secondary Education']].map(e=>html`<div class="row" key=${e[1]}><p>${e[0]}</p><div><h3>${e[1]}</h3><p>${e[2]}</p></div></div>`)}</section>
+  <section id="certifications"><h2>Certificates</h2>${certs.map(c=>html`<article class="row" key=${c[1]}><p><b>${c[0]}</b></p><div><h3>${c[1]}</h3><p>${c[2]}</p></div></article>`)}</section>
+  <section id="contact" class="dark"><h2>Let’s work<br/>together</h2><div class="cols">
+    <div><p>Indore, Madhya Pradesh</p><a class="btn" href="tel:+919171601901">Call 9171601901</a><a class="btn" href="mailto:devanshichhajed2@gmail.com">Email me</a><${Resume}/></div>
+    <form onSubmit=${send}><input name="name" placeholder="Your name" aria-label="Your name" required/><input name="email" type="email" placeholder="Your email" aria-label="Your email" required/><textarea name="msg" rows="4" placeholder="Message" aria-label="Message" required></textarea><button class="btn">Open in email app</button></form></div></section>
+  </main>
+  </${React.Fragment}>`;
+}
+ReactDOM.createRoot(document.getElementById('root')).render(html`<${App}/>`);
+</script>
+</body>
+</html>
